@@ -1,9 +1,9 @@
 /* Service worker de la cápsula: la hace instalable y avisa cuando hay versión nueva */
-const CACHE = 'cata-v2';
-const SHELL = ['./', './index.html', './manifest.json', './manifest.webmanifest', './icon-192.png', './icon-512.png'];
+const CACHE = 'cata-v3';
+const SHELL = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png', './icon-mask-512.png', './medialuna.webp'];
 
 self.addEventListener('install', e => {
-  e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).catch(() => {}));
+  e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL.map(u => new Request(u, { cache: 'reload' })))).catch(() => {}));
 });
 self.addEventListener('activate', e => {
   e.waitUntil(
